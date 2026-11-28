@@ -11,7 +11,18 @@
 body{margin:0;background:#101319;color:#f4f5f7;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}
 .app{max-width:850px;margin:auto;height:100dvh;display:flex;flex-direction:column}
 header{padding:17px 20px;border-bottom:1px solid #292e38;display:flex;align-items:center;gap:12px}
-.avatar{width:43px;height:43px;border-radius:50%;background:linear-gradient(135deg,#24c9b2,#5265e9);display:grid;place-items:center;font-size:22px;font-weight:bold}
+.avatar{
+width:43px;
+height:43px;
+border-radius:50%;
+object-fit:cover;
+display:block;
+}
+.welcome .avatar{
+width:75px;
+height:75px;
+margin:auto;
+}
 .brand{flex:1}.brand b{font-size:19px}.brand small{display:block;color:#9da5b2;margin-top:4px}
 .status{font-size:12px;color:#54d6b7}
 main{flex:1;overflow:auto;padding:24px 18px}
@@ -167,7 +178,15 @@ function addMessage(role,content){
  chat.scrollTop=chat.scrollHeight;
 }
 function render(){
- chat.innerHTML='<div class="welcome" id="welcome"><img class="avatar" src="/efsun-avatar.jpg" alt="Efsun AI"><h1>Merhaba, ben Efsun AI</h1><p>Senin kişisel yapay zekâ asistanınım. Bana istediğin soruyu sorabilirsin.</p></div>';
+ chat.innerHTML='';
+ if(!messages.length){
+  chat.innerHTML=`
+   <div class="welcome" id="welcome">
+    <img class="avatar" src="/efsun-avatar.jpg" alt="Efsun AI">
+    <h1>Merhaba, ben Efsun AI</h1>
+    <p>Senin kişisel yapay zekâ asistanınım. Bana istediğin soruyu sorabilirsin.</p>
+   </div>`;
+  return;
  }
  messages.forEach(m=>addMessage(m.role,m.content));
 }
