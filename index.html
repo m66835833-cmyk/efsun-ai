@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101319">
+<title>Efsun AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101319;color:#f4f5f7;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+.app{max-width:850px;margin:auto;height:100dvh;display:flex;flex-direction:column}
+header{padding:17px 20px;border-bottom:1px solid #292e38;display:flex;align-items:center;gap:12px}
+.avatar{width:43px;height:43px;border-radius:50%;background:linear-gradient(135deg,#24c9b2,#5265e9);display:grid;place-items:center;font-size:22px;font-weight:bold}
+.brand{flex:1}.brand b{font-size:19px}.brand small{display:block;color:#9da5b2;margin-top:4px}
+.status{font-size:12px;color:#54d6b7}
+main{flex:1;overflow:auto;padding:24px 18px}
+.welcome{text-align:center;margin:12vh auto 30px;max-width:520px}
+.welcome .avatar{width:75px;height:75px;margin:auto;font-size:34px}
+.welcome h1{font-size:30px;margin:20px 0 8px}
+.welcome p{color:#a5adba;line-height:1.6}
+.message{display:flex;margin:18px 0;gap:10px;align-items:flex-start}
+.message.user{flex-direction:row-reverse}
+.bubble{padding:13px 16px;border-radius:17px;max-width:85%;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.assistant .bubble{background:#202630}
+.user .bubble{background:#245c60}
+.composer{padding:12px 15px 22px;border-top:1px solid #292e38}
+.tools{display:flex;gap:9px;margin-bottom:10px}
+.tools button{background:#202630;color:#cbd2dc;border:1px solid #343c49;border-radius:20px;padding:8px 12px}
+.inputrow{display:flex;gap:9px;background:#202630;border:1px solid #38414d;border-radius:17px;padding:9px}
+textarea{flex:1;background:none;border:0;outline:0;color:white;resize:none;font:16px Arial;max-height:130px;padding:9px}
+.send{background:#26bda8;color:#071b1b;border:0;border-radius:12px;padding:0 17px;font-size:20px;font-weight:bold}
+button{cursor:pointer}
+.note{font-size:11px;text-align:center;color:#78818e;margin-top:10px}
+#memory{display:none;padding:15px;background:#202630;border-radius:14px;margin-bottom:15px}
+#memory textarea{width:100%;min-height:75px;background:#151a22;border-radius:9px;padding:10px}
+#memory button{padding:9px;background:#26bda8;border:0;border-radius:9px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<div class="avatar">E</div>
+<div class="brand"><b>Efsun AI</b><small>Kişisel yapay zekâ asistanın</small></div>
+<div class="status">● Hazır</div>
+</header>
+<main id="chat">
+<div class="welcome" id="welcome">
+<div class="avatar">E</div>
+<h1>Merhaba, ben Efsun AI</h1>
+<p>Senin kişisel yapay zekâ asistanınım. Bana istediğin soruyu sorabilirsin. Birlikte öğrenelim!</p>
+</div>
+</main>
+<div class="composer">
+<div id="memory">
+<b>🧠 Efsun'un hafızası</b>
+<p style="color:#a5adba;font-size:13px">Efsun'un hatırlamasını istediğin notları buraya yaz.</p>
+<textarea id="memoryText" placeholder="Örneğin: Türkçe konuşmayı tercih ederim..."></textarea>
+<button onclick="saveMemory()">Hafızayı kaydet</button>
+</div>
+<div class="tools">
+<button onclick="newChat()">＋ Yeni sohbet</button>
+<button onclick="toggleMemory()">🧠 Hafıza</button>
+<button onclick="showHistory()">Geçmiş</button>
+</div>
+<div class="inputrow">
+<textarea id="question" rows="1" placeholder="Efsun'a bir şey sor..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}"></textarea>
+<button class="send" onclick="sendMessage()">➤</button>
+</div>
+<div class="note">Efsun AI · Kişisel asistanın</div>
+</div>
+</div>
+<script>
+const chat=document.getElementById('chat');
+const input=document.getElementById('question');
+let messages=JSON.parse(localStorage.getItem('efsun_messages')||'[]');
+let history=JSON.parse(localStorage.getItem('efsun_history')||'[]');
+
+document.getElementById('memoryText').value=localStorage.getItem('efsun_memory')||'';
+
+function save(){
+ localStorage.setItem('efsun_messages',JSON.stringify(messages));
+}
+function addMessage(role,content){
+ document.getElementById('welcome')?.remove();
+ const wrap=document.createElement('div');
+ wrap.className='message '+role;
+ const bubble=document.createElement('div');
+ bubble.className='bubble';
+ bubble.textContent=content;
+ wrap.appendChild(bubble);
+ chat.appendChild(wrap);
+ chat.scrollTop=chat.scrollHeight;
+}
+function render(){
+ chat.innerHTML='';
+ if(!messages.length){
+ chat.innerHTML='<div class="welcome" id="welcome"><div class="avatar">E</div><h1>Merhaba, ben Efsun AI</h1><p>Senin kişisel yapay zekâ asistanınım. Bana istediğin soruyu sorabilirsin.</p></div>';
+ return;
+ }
+ messages.forEach(m=>addMessage(m.role,m.content));
+}
+async function sendMessage(){
+ const q=input.value.trim();
+ if(!q)return;
+ input.value='';
+ messages.push({role:'user',content:q});
+ addMessage('user',q);
+ save();
+ const wait=document.createElement('div');
+ wait.className='message assistant';
+ wait.innerHTML='<div class="bubble">Efsun düşünüyor…</div>';
+ chat.appendChild(wait);
+ chat.scrollTop=chat.scrollHeight;
+ try{
+ const memory=localStorage.getItem('efsun_memory')||'';
+ const context=memory?[
+ {role:'assistant',content:'Kullanıcı hakkında hatırlanacak bilgiler: '+memory}
+ ]:[];
+ const response=await fetch('/api/chat',{
+ method:'POST',
+ headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({messages:[...context,...messages.slice(-20)]})
+ });
+ const data=await response.json();
+ if(!response.ok)throw new Error(data.error||'Sunucu hatası');
+ wait.remove();
+ messages.push({role:'assistant',content:data.reply});
+ addMessage('assistant',data.reply);
+ save();
+ }catch(e){
+ wait.remove();
+ addMessage('assistant','Şu anda yapay zekâ sunucusuna bağlanamıyorum. Sunucunun ve Ollama modelinin çalıştığını kontrol et. Hata: '+e.message);
+ }
+}
+function toggleMemory(){
+ const box=document.getElementById('memory');
+ box.style.display=box.style.display==='block'?'none':'block';
+}
+function saveMemory(){
+ localStorage.setItem('efsun_memory',document.getElementById('memoryText').value);
+ alert('Hafıza bu tarayıcıya kaydedildi!');
+}
+function newChat(){
+ if(messages.length){
+ history.unshift(messages);
+ localStorage.setItem('efsun_history',JSON.stringify(history.slice(0,20)));
+ }
+ messages=[];
+ save();
+ render();
+}
+function showHistory(){
+ if(!history.length){alert('Henüz eski sohbet yok.');return;}
+ const choice=prompt('Geçmiş sohbet numarası: 1 - '+history.length);
+ const index=Number(choice)-1;
+ if(index>=0&&index<history.length){
+ messages=history[index];
+ save();
+ render();
+ }
+}
+render();
+</script>
+</body>
+</html>
