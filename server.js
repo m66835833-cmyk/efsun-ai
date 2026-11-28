@@ -80,3 +80,4 @@ const server = http.createServer(async (req, res) => {
   send(res, 405, { error: "Yöntem desteklenmiyor." });
 });
 server.listen(PORT, HOST, () => console.log(`Efsun AI hazır: ${HOST}:${PORT} | Groq modeli: ${MODEL}`));
+console.log("EFSUN GROQ SERVER V2 AKTIF");
