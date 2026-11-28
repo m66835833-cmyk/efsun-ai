@@ -114,15 +114,15 @@ body::before{
 
 <div class="app">
 <header>
-<div class="avatar">E</div>
+<img class="avatar" src="/efsun-avatar.jpg" alt="Efsun AI">
 <div class="brand"><b>Efsun AI</b><small>Kişisel yapay zekâ asistanın</small></div>
 <div class="status">● Hazır</div>
 </header>
 <main id="chat">
 <div class="welcome" id="welcome">
-<div class="avatar">E</div>
-<h1>Merhaba, ben Efsun AI</h1>
-<p>Senin kişisel yapay zekâ asistanınım. Bana istediğin soruyu sorabilirsin. Birlikte öğrenelim!</p>
+<img class="avatar" src="/efsun-avatar.jpg" alt="Efsun AI">
+<h1>Merhaba, ben mert yıldırım tarafından güzel gözlüsüne oluşturulmuş Efsun AI</h1>
+<p>Senin kişisel yapay zekâ asistanınım. Bana istediğin soruyu sorabilirsin. </p>
 </div>
 </main>
 <div class="composer">
@@ -167,10 +167,7 @@ function addMessage(role,content){
  chat.scrollTop=chat.scrollHeight;
 }
 function render(){
- chat.innerHTML='';
- if(!messages.length){
- chat.innerHTML='<div class="welcome" id="welcome"><div class="avatar">E</div><h1>Merhaba, ben Efsun AI</h1><p>Senin kişisel yapay zekâ asistanınım. Bana istediğin soruyu sorabilirsin.</p></div>';
- return;
+ chat.innerHTML='<div class="welcome" id="welcome"><img class="avatar" src="/efsun-avatar.jpg" alt="Efsun AI"><h1>Merhaba, ben Efsun AI</h1><p>Senin kişisel yapay zekâ asistanınım. Bana istediğin soruyu sorabilirsin.</p></div>';
  }
  messages.forEach(m=>addMessage(m.role,m.content));
 }
