@@ -6,7 +6,7 @@ const PORT = Number(process.env.PORT || 3000);
 const HOST = "0.0.0.0";
 const GROQ_API_KEY = process.env.GROQ_API_KEY;
 const MODEL = process.env.GROQ_MODEL || "openai/gpt-oss-120b";
-const ROOT = path.join(__dirname, "public");
+const ROOT = __dirname;
 
 const SYSTEM_PROMPT = `Sen Efsun AI'sın. Türkçe konuş; nazik, doğal, samimi ve açık ol. Bilmediğin şeyleri uydurma.
 Kullanıcının verdiği bilgileri sohbet bağlamında kullan. Tıbbi, hukuki veya finansal konularda kesin uzman tavsiyesi verme.`;
