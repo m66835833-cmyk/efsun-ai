@@ -1,0 +1,12 @@
+{
+  "name": "efsun-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Efsun AI - kişisel, yerel açık kaynak yapay zeka asistanı",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
