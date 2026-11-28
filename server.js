@@ -3,8 +3,9 @@ const fs = require("fs");
 const path = require("path");
 
 const PORT = Number(process.env.PORT || 3000);
-const OLLAMA_URL = process.env.OLLAMA_URL || "http://127.0.0.1:11434";
-const MODEL = process.env.OLLAMA_MODEL || "llama3.2:3b";
+const HOST = "0.0.0.0";
+const GROQ_API_KEY = process.env.GROQ_API_KEY;
+const MODEL = process.env.GROQ_MODEL || "openai/gpt-oss-120b";
 const ROOT = path.join(__dirname, "public");
 
 const SYSTEM_PROMPT = `Sen Efsun AI'sın. Kullanıcının kişisel yapay zekâ asistanısın.
@@ -16,7 +17,8 @@ function send(res, status, data, type = "application/json; charset=utf-8") {
   res.writeHead(status, {
     "Content-Type": type,
     "X-Content-Type-Options": "nosniff",
-    "Cache-Control": "no-store"
+    "Cache-Control": "no-store",
+    "Referrer-Policy": "no-referrer"
   });
   res.end(type.startsWith("application/json") ? JSON.stringify(data) : data);
 }
@@ -43,19 +45,19 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
 
   if (req.method === "GET" && url.pathname === "/api/status") {
-    try {
-      const r = await fetch(`${OLLAMA_URL}/api/tags`);
-      if (!r.ok) throw new Error("Ollama yanıt vermedi");
-      const data = await r.json();
-      const models = (data.models || []).map(m => m.name);
-      return send(res, 200, { ok: true, model: MODEL, installed: models.some(m => m === MODEL || m.startsWith(MODEL + ":")), models });
-    } catch {
-      return send(res, 200, { ok: false, model: MODEL, installed: false, message: "Ollama bağlantısı kurulamadı." });
-    }
+    return send(res, 200, {
+      ok: Boolean(GROQ_API_KEY),
+      provider: "Groq",
+      model: MODEL,
+      message: GROQ_API_KEY ? "Groq bağlantısı yapılandırıldı." : "Sunucuda GROQ_API_KEY ayarlanmamış."
+    });
   }
 
   if (req.method === "POST" && url.pathname === "/api/chat") {
     try {
+      if (!GROQ_API_KEY) {
+        return send(res, 503, { error: "Groq API anahtarı sunucuda ayarlanmamış. GROQ_API_KEY ortam değişkenini ekle." });
+      }
       const body = await readBody(req);
       if (!Array.isArray(body.messages)) return send(res, 400, { error: "Mesaj geçmişi gerekli." });
       const messages = body.messages
@@ -66,21 +68,26 @@ const server = http.createServer(async (req, res) => {
         return send(res, 400, { error: "Son mesaj kullanıcı mesajı olmalı." });
       }
 
-      const upstream = await fetch(`${OLLAMA_URL}/api/chat`, {
+      const upstream = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${GROQ_API_KEY}`
+        },
         body: JSON.stringify({
           model: MODEL,
-          stream: false,
           messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
-          options: { temperature: 0.7 }
+          temperature: 0.7,
+          max_tokens: 1200,
+          stream: false
         })
       });
       const data = await upstream.json().catch(() => ({}));
       if (!upstream.ok) {
-        return send(res, 502, { error: data.error || "Model yanıt veremedi. Modelin kurulu olduğundan emin ol." });
+        const message = data.error?.message || "Groq yanıt veremedi. Model adını ve API anahtarını kontrol et.";
+        return send(res, 502, { error: message });
       }
-      return send(res, 200, { reply: data.message?.content || "Yanıt alınamadı." });
+      return send(res, 200, { reply: data.choices?.[0]?.message?.content || "Yanıt alınamadı." });
     } catch (e) {
       return send(res, 500, { error: e.message || "Sunucu hatası." });
     }
@@ -100,11 +107,10 @@ const server = http.createServer(async (req, res) => {
     });
     return;
   }
-
   send(res, 405, { error: "Yöntem desteklenmiyor." });
 });
 
-server.listen(PORT, "127.0.0.1", () => {
-  console.log(`Efsun AI hazır: http://localhost:${PORT}`);
-  console.log(`Model: ${MODEL} | Ollama: ${OLLAMA_URL}`);
+server.listen(PORT, HOST, () => {
+  console.log(`Efsun AI hazır: ${HOST}:${PORT}`);
+  console.log(`Model: ${MODEL} | Sağlayıcı: Groq`);
 });
