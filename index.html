@@ -6,6 +6,62 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#090d1b">
 <title>Efsun AI</title>
+  
+/* Mert'ten sana - Lüks tasarım */
+.love-card{
+  margin:28px 15px;
+  padding:28px 21px;
+  text-align:center;
+  border:1px solid rgba(214,184,126,.38);
+  border-radius:22px;
+  background:linear-gradient(145deg,rgba(25,31,45,.96),rgba(10,16,27,.98));
+  box-shadow:0 15px 45px rgba(0,0,0,.28);
+}
+.love-title{
+  color:#e4c895;
+  font-size:23px;
+  font-weight:600;
+  letter-spacing:1.5px;
+  margin-bottom:19px;
+}
+.love-message{
+  color:#e4e5eb;
+  font-size:14px;
+  line-height:2;
+  font-weight:400;
+}
+.love-promise{
+  color:#d9bd8d;
+  font-weight:600;
+  letter-spacing:1px;
+  margin-top:16px;
+}
+.love-button{
+  margin-top:23px;
+  padding:13px 22px;
+  border:1px solid #c7a76e;
+  border-radius:12px;
+  color:#e9d4ad;
+  background:linear-gradient(135deg,#292b32,#171b25);
+  font-size:13px;
+  letter-spacing:.5px;
+}
+.love-button:active{transform:scale(.97)}
+.love-answer{
+  display:none;
+  margin-top:22px;
+  color:#f0d7a8;
+  font-size:19px;
+  line-height:1.7;
+  font-weight:600;
+  animation:loveFade .8s ease both;
+}
+.love-answer.show{display:block}
+@keyframes loveFade{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
 <style>
 *{box-sizing:border-box}
 :root{--bg:#090d1b;--panel:rgba(18,25,48,.78);--line:rgba(255,255,255,.09);--blue:#638cff;--purple:#a477ff;--text:#f4f6ff;--muted:#8994b2}
@@ -96,6 +152,29 @@ textarea::placeholder{color:#7884a5}
     </div>
   </section>
   <section class="messages" id="messages"></section>
+  
+<section class="love-card">
+  <div class="love-title">Mert'ten sana</div>
+
+  <div class="love-message">
+    Ne zaman birbirimize kırılsak, ne zaman üzülsek ya da birbirimize darılsak bile şunu hiç unutma:
+    <br><br>
+    Ben her gün sana sevgimi yeniden hissettirmek için burada olacağım. Her gün sevgimi farklı kelimelerle anlatacağım, kalbinin en güzel ve en sıcak yerine dokunacağım.
+    <br><br>
+    Çünkü seni sevmek benim için hiç bitmeyecek bir şey.
+  </div>
+
+  <div class="love-promise">SANA SÖZ.</div>
+
+  <button class="love-button" onclick="document.getElementById('loveAnswer').classList.add('show');this.style.display='none'">
+    Beni seviyorsan tıkla
+  </button>
+
+  <div class="love-answer" id="loveAnswer">
+    Ben de seni çok seviyorum güzel gözlüm.
+  </div>
+</section>
+
 </main>
 
 <div class="composer-wrap">
