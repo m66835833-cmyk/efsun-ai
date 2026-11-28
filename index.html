@@ -3,316 +3,229 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101319">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090d1b">
 <title>Efsun AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101319;color:#f4f5f7;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}
-.app{max-width:850px;margin:auto;height:100dvh;display:flex;flex-direction:column}
-header{padding:17px 20px;border-bottom:1px solid #292e38;display:flex;align-items:center;gap:12px}
-.avatar{
-width:43px;
-height:43px;
-border-radius:50%;
-object-fit:cover;
-display:block;
-}
-.welcome .avatar{
-width:75px;
-height:75px;
-margin:auto;
-}
-.brand{flex:1}.brand b{font-size:19px}.brand small{display:block;color:#9da5b2;margin-top:4px}
-.status{font-size:12px;color:#54d6b7}
-main{flex:1;overflow:auto;padding:24px 18px}
-.welcome{text-align:center;margin:12vh auto 30px;max-width:520px}
-.welcome .avatar{width:75px;height:75px;margin:auto;font-size:34px}
-.welcome h1{font-size:30px;margin:20px 0 8px}
-.welcome p{color:#a5adba;line-height:1.6}
-.message{display:flex;margin:18px 0;gap:10px;align-items:flex-start}
-.message.user{flex-direction:row-reverse}
-.bubble{padding:13px 16px;border-radius:17px;max-width:85%;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
-.assistant .bubble{background:#202630}
-.user .bubble{background:#245c60}
-.composer{padding:12px 15px 22px;border-top:1px solid #292e38}
-.tools{display:flex;gap:9px;margin-bottom:10px}
-.tools button{background:#202630;color:#cbd2dc;border:1px solid #343c49;border-radius:20px;padding:8px 12px}
-.inputrow{display:flex;gap:9px;background:#202630;border:1px solid #38414d;border-radius:17px;padding:9px}
-textarea{flex:1;background:none;border:0;outline:0;color:white;resize:none;font:16px Arial;max-height:130px;padding:9px}
-.send{background:#26bda8;color:#071b1b;border:0;border-radius:12px;padding:0 17px;font-size:20px;font-weight:bold}
+:root{--bg:#090d1b;--panel:rgba(18,25,48,.78);--line:rgba(255,255,255,.09);--blue:#638cff;--purple:#a477ff;--text:#f4f6ff;--muted:#8994b2}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;min-height:100dvh;overflow:hidden}
+body:before,body:after{content:"";position:fixed;width:340px;height:340px;border-radius:50%;filter:blur(110px);opacity:.24;z-index:-1;pointer-events:none}
+body:before{background:#315dff;top:-130px;left:-130px}
+body:after{background:#873dff;right:-150px;bottom:-130px}
+button,textarea{font:inherit}
 button{cursor:pointer}
-.note{font-size:11px;text-align:center;color:#78818e;margin-top:10px}
-#memory{display:none;padding:15px;background:#202630;border-radius:14px;margin-bottom:15px}
-#memory textarea{width:100%;min-height:75px;background:#151a22;border-radius:9px;padding:10px}
-#memory button{padding:9px;background:#26bda8;border:0;border-radius:9px;margin-top:8px}
- 
-body{
- background:#071421;
-}
-body::before{
- content:"";
- position:fixed;
- inset:0;
- z-index:-1;
- background:
- radial-gradient(ellipse at 20% 20%,#164b60,transparent 55%),
- radial-gradient(ellipse at 80% 80%,#183e59,transparent 55%),
- linear-gradient(135deg,#07111d,#102b40,#07111d);
- background-size:200% 200%;
- animation:aurora 12s ease infinite alternate;
-}
-@keyframes aurora{
- to{background-position:100% 100%}
-}
-.app{
- position:relative;
- background:rgba(5,13,23,.35);
- backdrop-filter:blur(5px);
-}
-#snow{
- position:fixed;
- inset:0;
- width:100%;
- height:100%;
- pointer-events:none;
- z-index:50;
-}
-#intro{
- position:fixed;
- inset:0;
- z-index:100;
- display:flex;
- align-items:center;
- justify-content:center;
- flex-direction:column;
- background:linear-gradient(145deg,#06101d,#102b40,#050b14);
- transition:opacity 1.5s,visibility 1.5s;
-}
-#intro.hide{
- opacity:0;
- visibility:hidden;
-}
-.intro-logo{
- font-size:clamp(42px,12vw,76px);
- font-weight:800;
- letter-spacing:9px;
- color:white;
- text-shadow:0 0 20px #54dfff,0 0 55px #168cb7;
- animation:logoIn 2s ease both;
-}
-.intro-sub{
- color:#9bd9e9;
- letter-spacing:5px;
- margin-top:20px;
- font-size:11px;
-}
-@keyframes logoIn{
- from{opacity:0;transform:translateY(25px);filter:blur(10px)}
- to{opacity:1;transform:translateY(0);filter:blur(0)}
-}
-
+.app{height:100dvh;max-width:900px;margin:auto;display:flex;flex-direction:column;padding:0 17px;position:relative}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);flex-shrink:0}
+.brand{display:flex;align-items:center;gap:12px}
+.avatar{width:43px;height:43px;border-radius:15px;object-fit:cover;border:1px solid rgba(150,170,255,.45);box-shadow:0 0 22px #587cff45}
+.brand-name{font-size:18px;font-weight:800;letter-spacing:.3px}
+.brand-sub{font-size:11px;color:var(--muted);margin-top:3px}
+.status{display:flex;align-items:center;gap:6px;color:#9fe5c3;font-size:11px}
+.dot{width:7px;height:7px;border-radius:50%;background:#55e5a0;box-shadow:0 0 10px #55e5a0}
+.header-actions{display:flex;gap:8px}
+.icon-btn{width:39px;height:39px;border:1px solid var(--line);background:#ffffff08;color:#dce4ff;border-radius:13px;font-size:17px}
+.icon-btn:active,.send:active{transform:scale(.95)}
+main{flex:1;overflow-y:auto;padding:22px 2px 18px;scroll-behavior:smooth}
+main::-webkit-scrollbar{width:4px}
+main::-webkit-scrollbar-thumb{background:#ffffff20;border-radius:8px}
+.welcome{text-align:center;padding:32px 12px 25px}
+.welcome-avatar{width:88px;height:88px;border-radius:29px;object-fit:cover;border:1px solid #829aff80;box-shadow:0 0 45px #6b7dff55;margin-bottom:18px}
+.welcome h1{font-size:30px;margin:0 0 9px;letter-spacing:-1px}
+.gradient{background:linear-gradient(100deg,#83a9ff,#c18aff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome p{color:var(--muted);font-size:14px;line-height:1.6;margin:0 auto;max-width:330px}
+.suggestions{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:510px;margin:24px auto 0}
+.suggestion{padding:14px 12px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;color:#dfe5ff;font-size:12px;line-height:1.4}
+.suggestion span{display:block;font-size:19px;margin-bottom:7px}
+.messages{display:flex;flex-direction:column;gap:15px;padding:8px 0 20px}
+.message{display:flex;gap:9px;align-items:flex-start;max-width:91%;animation:appear .25s ease}
+.message.user{align-self:flex-end;flex-direction:row-reverse}
+.message-avatar{width:29px;height:29px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.message-bubble{padding:12px 15px;border:1px solid var(--line);background:rgba(24,33,61,.82);border-radius:5px 17px 17px 17px;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.user .message-bubble{background:linear-gradient(135deg,#426be2,#7856cb);border:0;border-radius:17px 5px 17px 17px;color:white}
+.typing{display:flex;gap:5px;padding:16px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#a9baff;animation:bounce .8s infinite alternate}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+.composer-wrap{padding:12px 0 max(13px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:linear-gradient(transparent,#090d1b 18%)}
+.composer{display:flex;align-items:flex-end;gap:9px;padding:9px 10px 9px 15px;background:rgba(22,29,54,.94);border:1px solid #738dff42;border-radius:20px;box-shadow:0 0 30px #4568ff12}
+textarea{resize:none;outline:none;border:0;background:transparent;color:white;flex:1;min-height:28px;max-height:120px;padding:7px 0;font-size:14px;line-height:1.5}
+textarea::placeholder{color:#7884a5}
+.send{width:43px;height:43px;flex-shrink:0;border:0;border-radius:14px;background:linear-gradient(135deg,#5c8cff,#9864ed);color:white;font-size:19px;box-shadow:0 5px 18px #5d73ff45}
+.send:disabled{opacity:.5}
+.footer-note{text-align:center;color:#687391;font-size:10px;margin-top:9px}
+.panel{position:fixed;inset:0;background:#030611a8;backdrop-filter:blur(8px);z-index:5;display:none;align-items:flex-end;justify-content:center}
+.panel.open{display:flex}
+.sheet{width:min(100%,540px);max-height:80dvh;overflow:auto;background:#141c35;border:1px solid var(--line);border-radius:24px 24px 0 0;padding:22px 20px max(24px,env(safe-area-inset-bottom));box-shadow:0 -15px 60px #0008}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.sheet h2{font-size:18px;margin:0}
+.close{border:0;background:#ffffff12;color:white;border-radius:10px;width:34px;height:34px;font-size:18px}
+.sheet p{font-size:13px;color:var(--muted);line-height:1.5}
+.sheet textarea{width:100%;min-height:120px;background:#0c1328;border:1px solid var(--line);border-radius:13px;padding:12px;color:white}
+.action{border:1px solid var(--line);background:#ffffff0b;color:#e5eaff;border-radius:12px;padding:11px 13px;margin:5px 5px 5px 0;font-size:13px}
+.history-item{padding:13px;border:1px solid var(--line);border-radius:13px;margin:8px 0;color:#e5eaff;font-size:13px;cursor:pointer}
+.empty{color:var(--muted);font-size:13px;padding:12px}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{to{transform:translateY(-5px);opacity:.5}}
+@media(min-width:650px){.app{padding:0 25px}.welcome{padding-top:55px}.welcome h1{font-size:36px}.message{max-width:80%}}
 </style>
 </head>
 <body>
- 
-<canvas id="snow"></canvas>
-
-<div id="intro">
- <div class="intro-logo">EFSUN AI</div>
- <div class="intro-sub">FOTOĞRAFI ATMADIĞIN İÇİN SANA KÜSTÜM KENDİNİ AFFETTİRENE KADAR BURDA KALACAK BÖYLE 😔</div>
-</div>
-
 <div class="app">
 <header>
-<img class="avatar" src="/IMG_1186.jpeg" alt="Efsun AI">
-<div class="brand"><b>Efsun AI</b><small>Kişisel yapay zekâ asistanın</small></div>
-<div class="status">● Hazır</div>
+  <div class="brand">
+    <img class="avatar" src="/IMG_1186.jpeg" alt="Efsun AI">
+    <div><div class="brand-name">Efsun <span class="gradient">AI</span></div><div class="brand-sub">Kişisel yapay zekâ asistanın</div></div>
+  </div>
+  <div class="header-actions">
+    <div class="status"><span class="dot"></span> Çevrimiçi</div>
+    <button class="icon-btn" onclick="openHistory()" aria-label="Geçmiş">◷</button>
+    <button class="icon-btn" onclick="newChat()" aria-label="Yeni sohbet">＋</button>
+  </div>
 </header>
-<main id="chat">
-<div class="welcome" id="welcome">
-<img class="avatar" src="/efsun-avatar.jpg" alt="Efsun AI">
-<h1>Merhaba, ben mert yıldırım tarafından güzel gözlüsüne oluşturulmuş Efsun AI</h1>
-<p>Senin kişisel yapay zekâ asistanınım. Bana istediğin soruyu sorabilirsin. </p>
-</div>
+
+<main id="main">
+  <section class="welcome" id="welcome">
+    <img class="welcome-avatar" src="/IMG_1186.jpeg" alt="Efsun AI">
+    <h1>Merhaba, ben <span class="gradient">Efsun.</span></h1>
+    <p>Bugün senin için ne yapabilirim? Birlikte düşünelim, keşfedelim ve üretelim.</p>
+    <div class="suggestions">
+      <button class="suggestion" onclick="askSuggestion('Bana yeni fikirler öner')"><span>💡</span>Yeni fikirler bulalım</button>
+      <button class="suggestion" onclick="askSuggestion('Bugün için bir plan hazırla')"><span>✨</span>Günümü planla</button>
+      <button class="suggestion" onclick="askSuggestion('Bana ilginç bir şey öğret')"><span>🧠</span>Yeni bir şey öğren</button>
+      <button class="suggestion" onclick="askSuggestion('Benimle biraz sohbet et')"><span>💬</span>Sohbet edelim</button>
+    </div>
+  </section>
+  <section class="messages" id="messages"></section>
 </main>
-<div class="composer">
-<div id="memory">
-<b>🧠 Efsun'un hafızası</b>
-<p style="color:#a5adba;font-size:13px">Efsun'un hatırlamasını istediğin notları buraya yaz.</p>
-<textarea id="memoryText" placeholder="Örneğin: Türkçe konuşmayı tercih ederim..."></textarea>
-<button onclick="saveMemory()">Hafızayı kaydet</button>
-</div>
-<div class="tools">
-<button onclick="newChat()">＋ Yeni sohbet</button>
-<button onclick="toggleMemory()">🧠 Hafıza</button>
-<button onclick="showHistory()">Geçmiş</button>
-</div>
-<div class="inputrow">
-<textarea id="question" rows="1" placeholder="Efsun'a bir şey sor..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}"></textarea>
-<button class="send" onclick="sendMessage()">➤</button>
-</div>
-<div class="note">Efsun AI · Kişisel asistanın</div>
+
+<div class="composer-wrap">
+  <div class="composer">
+    <textarea id="prompt" rows="1" placeholder="Efsun'a bir şey sor..." onkeydown="handleKey(event)" oninput="resizeInput(this)"></textarea>
+    <button class="send" id="send" onclick="sendMessage()">➤</button>
+  </div>
+  <div class="footer-note">Efsun AI · Seninle birlikte daha fazlası</div>
 </div>
 </div>
+
+<div class="panel" id="memoryPanel" onclick="panelOutside(event,'memoryPanel')">
+  <div class="sheet">
+    <div class="sheet-head"><h2>🧠 Efsun'un Hafızası</h2><button class="close" onclick="closePanel('memoryPanel')">×</button></div>
+    <p>Buraya kaydettiğin notlar bu cihazdaki tarayıcıda saklanır. Efsun sohbetlerinde bu notları kullanabilir.</p>
+    <textarea id="memoryText" placeholder="Örneğin: Sevdiğim renk mavi..."></textarea>
+    <button class="action" onclick="saveMemory()">Hafızayı kaydet</button>
+  </div>
+</div>
+
+<div class="panel" id="historyPanel" onclick="panelOutside(event,'historyPanel')">
+  <div class="sheet">
+    <div class="sheet-head"><h2>◷ Sohbet geçmişi</h2><button class="close" onclick="closePanel('historyPanel')">×</button></div>
+    <div id="historyList"></div>
+  </div>
+</div>
+
 <script>
-const chat=document.getElementById('chat');
-const input=document.getElementById('question');
-let messages=JSON.parse(localStorage.getItem('efsun_messages')||'[]');
-let history=JSON.parse(localStorage.getItem('efsun_history')||'[]');
+const API_URL="https://efsun-ai.onrender.com/api/chat";
+const STORAGE_KEY="efsun_chats_v2";
+const MEMORY_KEY="efsun_memory_v2";
+let messages=[];
+let busy=false;
 
-document.getElementById('memoryText').value=localStorage.getItem('efsun_memory')||'';
+const $=id=>document.getElementById(id);
 
-function save(){
- localStorage.setItem('efsun_messages',JSON.stringify(messages));
+function loadChats(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]")}catch{return[]}}
+function saveChats(){
+  const chats=loadChats();
+  const id=localStorage.getItem("efsun_active_id");
+  const index=chats.findIndex(c=>c.id===id);
+  const chat={id:id||String(Date.now()),title:messages.find(m=>m.role==="user")?.content.slice(0,35)||"Yeni sohbet",messages,updated:Date.now()};
+  if(index>=0)chats[index]=chat;else chats.unshift(chat);
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(chats.slice(0,30)));
 }
 function addMessage(role,content){
- document.getElementById('welcome')?.remove();
- const wrap=document.createElement('div');
- wrap.className='message '+role;
- const bubble=document.createElement('div');
- bubble.className='bubble';
- bubble.textContent=content;
- wrap.appendChild(bubble);
- chat.appendChild(wrap);
- chat.scrollTop=chat.scrollHeight;
+  messages.push({role,content});
+  renderMessage(role,content);
+  saveChats();
 }
-function render(){
- chat.innerHTML='';
- if(!messages.length){
-  chat.innerHTML=`
-   <div class="welcome" id="welcome">
-    <img class="avatar" src="/efsun-avatar.jpg" alt="Efsun AI">
-    <h1>Merhaba, ben Efsun AI</h1>
-    <p>Senin kişisel yapay zekâ asistanınım. Bana istediğin soruyu sorabilirsin.</p>
-   </div>`;
-  return;
- }
- messages.forEach(m=>addMessage(m.role,m.content));
+function renderMessage(role,content){
+  $("welcome").style.display="none";
+  const item=document.createElement("div");
+  item.className="message "+(role==="user"?"user":"assistant");
+  if(role==="assistant"){
+    const img=document.createElement("img");img.className="message-avatar";img.src="/IMG_1186.jpeg";img.alt="Efsun";item.appendChild(img);
+  }
+  const bubble=document.createElement("div");bubble.className="message-bubble";bubble.textContent=content;
+  item.appendChild(bubble);$("messages").appendChild(item);scrollBottom();
 }
+function scrollBottom(){$("main").scrollTop=$("main").scrollHeight}
+function showTyping(){
+  const el=document.createElement("div");el.className="message assistant";el.id="typing";
+  const img=document.createElement("img");img.className="message-avatar";img.src="/IMG_1186.jpeg";
+  const dots=document.createElement("div");dots.className="message-bubble typing";dots.innerHTML="<i></i><i></i><i></i>";
+  el.append(img,dots);$("messages").appendChild(el);scrollBottom();
+}
+function removeTyping(){const el=$("typing");if(el)el.remove()}
+function resizeInput(el){el.style.height="auto";el.style.height=Math.min(el.scrollHeight,120)+"px"}
+function handleKey(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}}
+function askSuggestion(text){$("prompt").value=text;sendMessage()}
+
 async function sendMessage(){
- const q=input.value.trim();
- if(!q)return;
- input.value='';
- messages.push({role:'user',content:q});
- addMessage('user',q);
- save();
- const wait=document.createElement('div');
- wait.className='message assistant';
- wait.innerHTML='<div class="bubble">Efsun düşünüyor…</div>';
- chat.appendChild(wait);
- chat.scrollTop=chat.scrollHeight;
- try{
- const memory=localStorage.getItem('efsun_memory')||'';
- const context=memory?[
- {role:'assistant',content:'Kullanıcı hakkında hatırlanacak bilgiler: '+memory}
- ]:[];
- const response=await fetch('https://efsun-ai.onrender.com/api/chat',{
- method:'POST',
- headers:{'Content-Type':'application/json'},
- body:JSON.stringify({messages:[...context,...messages.slice(-20)]})
- });
- 
-const raw = await response.text();
-let data;
-
-try {
-  data = JSON.parse(raw);
-} catch {
-  throw new Error(`Geçersiz sunucu yanıtı: ${raw.slice(0,300)}`);
+  const text=$("prompt").value.trim();
+  if(!text||busy)return;
+  busy=true;$("send").disabled=true;
+  $("prompt").value="";$("prompt").style.height="auto";
+  addMessage("user",text);showTyping();
+  try{
+    const memory=localStorage.getItem(MEMORY_KEY)||"";
+    const systemMemory=memory?{role:"system",content:"Kullanıcı hakkında kaydedilmiş notlar: "+memory}:null;
+    const history=messages.slice(-22);
+    const response=await fetch(API_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({messages:systemMemory?[...history.slice(0,-1),systemMemory,history[history.length-1]]:history})
+    });
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||"Sunucu yanıt vermedi.");
+    removeTyping();addMessage("assistant",data.reply||"Şu anda yanıt oluşturamadım.");
+  }catch(error){
+    removeTyping();
+    addMessage("assistant","Şu anda yanıt alamadım. Biraz sonra tekrar dener misin?\n\nHata: "+error.message);
+  }finally{busy=false;$("send").disabled=false;$("prompt").focus()}
 }
 
-if (!response.ok) {
-  throw new Error(data.error || 'Sunucu hatası');
+function newChat(){
+  if(messages.length)saveChats();
+  messages=[];localStorage.setItem("efsun_active_id",String(Date.now()));
+  $("messages").innerHTML="";$("welcome").style.display="block";$("prompt").value="";
 }
-
-if (!data.reply) {
-  throw new Error('Groq yanıtı boş geldi.');
+function openHistory(){
+  const list=loadChats();const box=$("historyList");box.innerHTML="";
+  if(!list.length){box.innerHTML='<div class="empty">Henüz kayıtlı sohbet yok.</div>'}
+  list.forEach(chat=>{
+    const el=document.createElement("div");el.className="history-item";
+    el.textContent="💬 "+chat.title;
+    el.onclick=()=>restoreChat(chat.id);box.appendChild(el);
+  });
+  $("historyPanel").classList.add("open");
 }
-
-wait.remove();
-messages.push({role:'assistant',content:data.reply});
-addMessage('assistant',data.reply);
-save();
-
-} catch(e) {
-  wait.remove();
-  addMessage('assistant','Efsun bağlantı hatası: ' + e.message);
-}
-}
-
-function toggleMemory(){
- const box=document.getElementById('memory');
- box.style.display=box.style.display==='block'?'none':'block';
+function restoreChat(id){
+  const chat=loadChats().find(c=>c.id===id);if(!chat)return;
+  messages=chat.messages||[];localStorage.setItem("efsun_active_id",id);
+  $("messages").innerHTML="";$("welcome").style.display=messages.length?"none":"block";
+  messages.forEach(m=>renderMessage(m.role,m.content));
+  closePanel("historyPanel");
 }
 function saveMemory(){
- localStorage.setItem('efsun_memory',document.getElementById('memoryText').value);
- alert('Hafıza bu tarayıcıya kaydedildi!');
+  localStorage.setItem(MEMORY_KEY,$("memoryText").value.trim());
+  closePanel("memoryPanel");
+  alert("Hafıza kaydedildi ✨");
 }
-function newChat(){
- if(messages.length){
- history.unshift(messages);
- localStorage.setItem('efsun_history',JSON.stringify(history.slice(0,20)));
- }
- messages=[];
- save();
- render();
+function openMemory(){
+  $("memoryText").value=localStorage.getItem(MEMORY_KEY)||"";
+  $("memoryPanel").classList.add("open");
 }
-function showHistory(){
- if(!history.length){alert('Henüz eski sohbet yok.');return;}
- const choice=prompt('Geçmiş sohbet numarası: 1 - '+history.length);
- const index=Number(choice)-1;
- if(index>=0&&index<history.length){
- messages=history[index];
- save();
- render();
- }
-}
-render();
- 
-const canvas=document.getElementById('snow');
-const ctx=canvas.getContext('2d');
-let flakes=[];
-
-function resizeSnow(){
- canvas.width=window.innerWidth;
- canvas.height=window.innerHeight;
- flakes=Array.from({length:180},()=>({
-  x:Math.random()*canvas.width,
-  y:Math.random()*canvas.height,
-  r:Math.random()*3+.5,
-  speed:Math.random()*1.7+.4,
-  drift:Math.random()-.5,
-  opacity:Math.random()*.7+.2
- }));
-}
-
-function snow(){
- ctx.clearRect(0,0,canvas.width,canvas.height);
- flakes.forEach(f=>{
-  ctx.beginPath();
-  ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
-  ctx.fillStyle=`rgba(240,250,255,${f.opacity})`;
-  ctx.shadowBlur=5;
-  ctx.shadowColor='white';
-  ctx.fill();
-  f.y+=f.speed;
-  f.x+=f.drift;
-  if(f.y>canvas.height){f.y=-5;f.x=Math.random()*canvas.width}
-  if(f.x>canvas.width)f.x=0;
-  if(f.x<0)f.x=canvas.width;
- });
- requestAnimationFrame(snow);
-}
-
-window.addEventListener('resize',resizeSnow);
-resizeSnow();
-snow();
-
-setTimeout(()=>{
- document.getElementById('intro').classList.add('hide');
-},5000);
-
+function closePanel(id){$(id).classList.remove("open")}
+function panelOutside(e,id){if(e.target.id===id)closePanel(id)}
+newChat();
 </script>
 </body>
 </html>
